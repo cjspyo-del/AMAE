@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AMAE(cafe) 결제안내</title>
+    <style>
+        /* 기본 스타일 리셋 */
+        body, html { margin: 0; padding: 0; height: 100%; background-color: #fdfaf5; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; overflow: hidden; }
+        
+        .wrapper { 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px; 
+            box-sizing: border-box; 
+        }
+
+        /* 카페 로고 영역 - 정사각형 비율 유지 */
+        .card-display {
+            width: 100%; 
+            max-width: 320px; 
+            aspect-ratio: 1 / 1; 
+            background: url('card.jpg') no-repeat center center;
+            background-size: cover; 
+            border-radius: 50%; /* 로고가 원형이므로 원형 박스로 구성 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            margin-bottom: 30px;
+            border: 5px solid #fff;
+        }
+
+        /* 계좌 정보 텍스트 */
+        .info-container { text-align: center; margin-bottom: 30px; }
+        .cafe-name { font-size: 24px; font-weight: bold; color: #443e39; margin-bottom: 10px; letter-spacing: -0.5px; }
+        .account-number { font-size: 18px; color: #6b635c; margin-bottom: 5px; }
+        .account-holder { font-size: 16px; color: #8e847c; }
+
+        /* 복사 버튼 - 농협의 신뢰감 있는 그린/블루톤 계열 적용 */
+        .copy-btn {
+            width: 100%; 
+            max-width: 300px; 
+            background-color: #00935d; /* 농협 심볼 색상 계열 */
+            color: #fff;
+            border: none; 
+            padding: 20px; 
+            border-radius: 15px; 
+            font-size: 18px;
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: all 0.2s ease; 
+            box-shadow: 0 5px 15px rgba(0, 147, 93, 0.3);
+        }
+        
+        .copy-btn:active { 
+            background-color: #007a4d; 
+            transform: scale(0.96); 
+        }
+
+        .hint { margin-top: 20px; font-size: 14px; color: #a1968d; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- 카페 로고 이미지 -->
+        <div class="card-display"></div>
+
+        <!-- 안내 문구 -->
+        <div class="info-container">
+            <div class="cafe-name">AMAE : ENJOY</div>
+            <div class="account-number">농협 302-0883-1556-11</div>
+            <div class="account-holder">예금주: 허여경</div>
+        </div>
+        
+        <!-- 복사 버튼 -->
+        <button class="copy-btn" onclick="copyAccount()">계좌번호 복사하기</button>
+        
+        <div class="hint">버튼을 누르면 계좌번호가 자동으로 복사됩니다.</div>
+    </div>
+
+    <script>
+        function copyAccount() {
+            var accountNumber = "302-0883-1556-11"; 
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(accountNumber).then(() => {
+                    alert("농협 계좌번호가 복사되었습니다!\n" + accountNumber);
+                }).catch(err => {
+                    fallbackCopy(accountNumber);
+                });
+            } else {
+                fallbackCopy(accountNumber);
+            }
+        }
+
+        function fallbackCopy(text) {
+            var textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                alert("계좌번호가 복사되었습니다.");
+            } catch (err) {
+                alert("복사에 실패했습니다.");
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
